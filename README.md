@@ -1,4 +1,4 @@
-# Network-Of-Pretend-Endpoints-NOPE-
+# Network of Pretend Endpoints (NOPE)
 If you have ever built a cyber range or CTF on normal human hardware, you have probably run into a depressing math problem.
 
 You want the network to feel like an actual lived-in enterprise instead of three lonely VMs huddling together in a `/24` practically waving a neon sign that says **`HI, WE ARE THE ONLY IPS THAT REPLIED, PLEASE HACK US`**. Great. So you go to spin up 100 Windows 11 workstations on your 32 GB, 8-core server. One Windows VM wants 4 GB of RAM just to sit idle and contemplate Windows Update. #Fun
