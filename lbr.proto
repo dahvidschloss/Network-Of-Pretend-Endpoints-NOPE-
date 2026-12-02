@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package lbr.v1;
+
+service Control {
+  rpc Health(Empty) returns (HealthReply);
+  rpc Inventory(Empty) returns (InventoryReply);
+  rpc GetConfig(Empty) returns (ConfigReply);
+  rpc ApplyConfig(ApplyConfigRequest) returns (OperationReply);
+  rpc SetEnabled(SetEnabledRequest) returns (OperationReply);
+}
+
+message Empty {}
+
+message HealthReply {
+  uint32 api_version = 1;
+  string revision = 2;
+  string applied_revision = 3;
+  bool enabled = 4;
+  bool runtime_active = 5;
+  bool ready = 6;
+}
+
+message InventoryReply {
+  string json = 1;
+}
+
+message ConfigReply {
+  string revision = 1;
+  string json = 2;
+}
+
+message ApplyConfigRequest {
+  string expected_revision = 1;
+  string json = 2;
+}
+
+message SetEnabledRequest {
+  string expected_revision = 1;
+  bool enabled = 2;
+}
+
+message OperationReply {
+  HealthReply health = 1;
+  bool rolled_back = 2;
+}

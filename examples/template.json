@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "instance_id": "change-me-lab",
+  "dns_domain": "example.test",
+  "netbios_domain": "EXAMPLE",
+  "management_interface": "lo",
+  "segments": [
+    {
+      "id": "office",
+      "type": "WKST_NET",
+      "interface": "eth0",
+      "cidr": "10.50.10.0/24",
+      "address_pool": "10.50.10.100-10.50.10.102",
+      "seed": "change-me-v1",
+      "host_dist": "seq",
+      "excluded_addresses": ["10.50.10.1", "10.50.10.10"],
+      "total_population": 3,
+      "host_profiles": [
+        {
+          "id": "windows",
+          "os_profile": "../profiles/windows_11_21h2.json",
+          "count": 2,
+          "naming": {"style": "numbered_role", "prefix": "WIN11"}
+        },
+        {
+          "id": "printer",
+          "os_profile": "../profiles/hp_laserjet_1320.json",
+          "count": 1,
+          "naming": {"style": "hostname", "value": "PRN-001"},
+          "port_overrides": [
+            {"transport": "tcp", "port": 80, "state": "closed"},
+            {"transport": "tcp", "port": 8080, "state": "open", "handler": "hp_http"}
+          ]
+        }
+      ],
+      "host_overrides": [
+        {"index": 1, "hostname": "WIN11-CEO"}
+      ]
+    }
+  ],
+  "logging": {
+    "file": "../build/nope-template.events",
+    "max_bytes": 1048576,
+    "max_files": 3,
+    "events_per_second": 20,
+    "status_interval_seconds": 5
+  }
+}

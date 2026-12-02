@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "instance_id": "office-100",
+  "dns_domain": "example.test",
+  "netbios_domain": "EXAMPLE",
+  "management_interface": "lo",
+  "segments": [
+    {
+      "id": "office-a",
+      "type": "WKST_NET",
+      "interface": "eth0",
+      "cidr": "10.50.10.0/24",
+      "address_pool": "10.50.10.100-10.50.10.149",
+      "seed": "office-100-v1",
+      "host_dist": "seed",
+      "excluded_addresses": ["10.50.10.1", "10.50.10.10"],
+      "total_population": 50,
+      "host_profiles": [
+        {"id": "win10-a", "os_profile": "../profiles/windows_10_1909.json", "count": 25, "naming": {"style": "numbered_role", "prefix": "W10A"}},
+        {"id": "win11-a", "os_profile": "../profiles/windows_11_21h2.json", "count": 20, "naming": {"style": "numbered_role", "prefix": "W11A"}},
+        {"id": "hp-a", "os_profile": "../profiles/hp_laserjet_1320.json", "count": 5, "naming": {"style": "numbered_role", "prefix": "HPA"}}
+      ]
+    },
+    {
+      "id": "office-b",
+      "type": "IOT_NET",
+      "interface": "eth0",
+      "cidr": "10.50.20.0/24",
+      "address_pool": "10.50.20.100-10.50.20.149",
+      "seed": "office-100-v1",
+      "host_dist": "seed",
+      "excluded_addresses": ["10.50.20.1", "10.50.20.10"],
+      "total_population": 50,
+      "host_profiles": [
+        {"id": "win10-b", "os_profile": "../profiles/windows_10_1909.json", "count": 20, "naming": {"style": "numbered_role", "prefix": "W10B"}},
+        {"id": "win11-b", "os_profile": "../profiles/windows_11_21h2.json", "count": 25, "naming": {"style": "numbered_role", "prefix": "W11B"}},
+        {"id": "hp-b", "os_profile": "../profiles/hp_laserjet_1320.json", "count": 5, "naming": {"style": "numbered_role", "prefix": "HPB"}}
+      ]
+    }
+  ],
+  "logging": {
+    "file": "../build/nope-office-100.events",
+    "max_bytes": 1048576,
+    "max_files": 3,
+    "events_per_second": 20,
+    "status_interval_seconds": 5
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "format": "lbr-nmap-reference-v1",
+  "source": {
+    "path": "/usr/share/nmap/nmap-os-db",
+    "sha256": "3795dcd48f7219011f3cb0733f0625fecab5baef6cff894bc5e25b29a74d51fb",
+    "line": 107973,
+    "database_compatibility": []
+  },
+  "fingerprint": {
+    "name": "Microsoft Windows 10 1909",
+    "line": 107973,
+    "classes": [
+      {
+        "vendor": "Microsoft",
+        "family": "Windows",
+        "generation": "10",
+        "device_type": "general purpose",
+        "cpes": [
+          {
+            "name": "cpe:/o:microsoft:windows_10",
+            "auto": true
+          }
+        ]
+      }
+    ],
+    "tests": {
+      "SEQ": {
+        "SP": "F2-FC",
+        "GCD": "1-6",
+        "ISR": "108-112",
+        "TI": "I",
+        "CI": "I",
+        "II": "I",
+        "SS": "S",
+        "TS": "U"
+      },
+      "OPS": {
+        "O1": "M5B4NW8NNS",
+        "O2": "M5B4NW8NNS",
+        "O3": "M5B4NW8",
+        "O4": "M5B4NW8NNS",
+        "O5": "M5B4NW8NNS",
+        "O6": "M5B4NNS"
+      },
+      "WIN": {
+        "W1": "FFFF",
+        "W2": "FFFF",
+        "W3": "FFFF",
+        "W4": "FFFF",
+        "W5": "FFFF",
+        "W6": "FF70"
+      },
+      "ECN": {
+        "R": "Y",
+        "DF": "Y",
+        "T": "7B-85",
+        "TG": "80",
+        "W": "FFFF",
+        "O": "M5B4NW8NNS",
+        "CC": "N",
+        "Q": ""
+      },
+      "T1": {
+        "R": "Y",
+        "DF": "Y",
+        "T": "7B-85",
+        "TG": "80",
+        "S": "O",
+        "A": "S+",
+        "F": "AS",
+        "RD": "0",
+        "Q": ""
+      },
+      "T2": {
+        "R": "N"
+      },
+      "T3": {
+        "R": "N"
+      },
+      "T4": {
+        "R": "Y",
+        "DF": "Y",
+        "T": "7B-85",
+        "TG": "80",
+        "W": "0",
+        "S": "A",
+        "A": "O",
+        "F": "R",
+        "O": "",
+        "RD": "0",
+        "Q": ""
+      },
+      "T5": {
+        "R": "Y",
+        "DF": "Y",
+        "T": "7B-85",
+        "TG": "80",
+        "W": "0",
+        "S": "Z",
+        "A": "S+",
+        "F": "AR",
+        "O": "",
+        "RD": "0",
+        "Q": ""
+      },
+      "T6": {
+        "R": "Y",
+        "DF": "Y",
+        "T": "7B-85",
+        "TG": "80",
+        "W": "0",
+        "S": "A",
+        "A": "O",
+        "F": "R",
+        "O": "",
+        "RD": "0",
+        "Q": ""
+      },
+      "T7": {
+        "R": "N"
+      },
+      "U1": {
+        "DF": "N",
+        "T": "7B-85",
+        "TG": "80",
+        "IPL": "164",
+        "UN": "0",
+        "RIPL": "G",
+        "RID": "G",
+        "RIPCK": "G",
+        "RUCK": "G",
+        "RUD": "G"
+      },
+      "IE": {
+        "DFI": "N",
+        "T": "7B-85",
+        "TG": "80",
+        "CD": "Z"
+      }
+    },
+    "unsupported_constraints": []
+  },
+  "runtime_ready": true,
+  "runtime": {
+    "host_type": "workstation",
+    "tcp_isn_rate_per_us": 13247,
+    "tcp_isn_jitter": [
+      0,
+      102876720,
+      -102876717,
+      102876722,
+      -102876714,
+      102876727
+    ],
+    "tcp_timestamp_tick_us": 1000000,
+    "udp_quote_bytes": 328,
+    "ports": [
+      {
+        "transport": "tcp",
+        "port": 80,
+        "state": "open",
+        "handler": "iis10_http"
+      },
+      {
+        "transport": "tcp",
+        "port": 135,
+        "state": "open",
+        "handler": "rpc"
+      },
+      {
+        "transport": "tcp",
+        "port": 139,
+        "state": "open",
+        "handler": "netbios_session"
+      },
+      {
+        "transport": "tcp",
+        "port": 445,
+        "state": "open",
+        "handler": "smb"
+      },
+      {
+        "transport": "tcp",
+        "port": 1,
+        "state": "closed"
+      }
+    ],
+    "ntlm_version": {
+      "major": 10,
+      "minor": 0,
+      "build": 18363
+    }
+  }
+}

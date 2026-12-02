@@ -1,0 +1,6 @@
+/build/
+*.events
+*.events_*
+*.lock
+__pycache__/
+*.pyc

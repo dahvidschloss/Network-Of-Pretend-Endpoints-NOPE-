@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "instance_id": "office-11",
+  "dns_domain": "example.test",
+  "netbios_domain": "EXAMPLE",
+  "management_interface": "lo",
+  "segments": [
+    {
+      "id": "office",
+      "type": "WKST_NET",
+      "interface": "eth0",
+      "cidr": "10.50.10.0/24",
+      "address_pool": "10.50.10.100-10.50.10.110",
+      "seed": "office-11-v1",
+      "host_dist": "seq",
+      "excluded_addresses": ["10.50.10.1", "10.50.10.10"],
+      "total_population": 11,
+      "host_profiles": [
+        {
+          "id": "win11",
+          "os_profile": "../profiles/windows_11_21h2.json",
+          "count": 10,
+          "naming": {"style": "numbered_role", "prefix": "WIN11"}
+        },
+        {
+          "id": "hp",
+          "os_profile": "../profiles/hp_laserjet_1320.json",
+          "count": 1,
+          "naming": {"style": "hostname", "value": "PRN-001"}
+        }
+      ]
+    }
+  ],
+  "logging": {
+    "file": "../build/nope-office-11.events",
+    "max_bytes": 1048576,
+    "max_files": 3,
+    "events_per_second": 20,
+    "status_interval_seconds": 5
+  }
+}
